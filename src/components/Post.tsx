@@ -18,10 +18,15 @@ interface Content {
   content: string;
 }
 
-interface postProps {
+interface PostType {
+  id: number;
   author: Author;
   publishedAt: Date;
   content: Content[];
+}
+
+interface postProps {
+  post: PostType;
 }
 
 export function Post({ author, publishedAt, content }: postProps){
@@ -74,12 +79,12 @@ export function Post({ author, publishedAt, content }: postProps){
         <div className={styles.author}>
           <Avatar src={author.avatarUrl}/>
           <div className={styles.authorInfo}>
-           <strong> {author.name} </strong>
-            <span> {author.role} </span>
+           <strong> {post.author.name} </strong>
+            <span> {post.author.role} </span>
         </div>
         </div>
 
-        <time title={publishedDateFormatted} dateTime={publishedAt.toISOString()}>
+        <time title={publishedDateFormatted} dateTime={post.publishedAt.toISOString()}>
           {publishedDateRelativeToNow}
         </time>
       </header>
